@@ -90,8 +90,10 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.045em; line-height
 .rank-position { min-height: 20px; color: var(--muted); font-size: .84rem; }
 .rank-form { margin-top: 10px; }
 .rank-form label { display: block; font-size: .84rem; font-weight: 700; margin-bottom: 3px; }
-.rank-form input { flex: 1 1 110px; min-width: 0; padding: 7px 10px; border: 1px solid #adc0d1; border-radius: 9px; color: var(--ink); }
+.rank-form input[type="text"] { flex: 1 1 110px; min-width: 0; padding: 7px 10px; border: 1px solid #adc0d1; border-radius: 9px; color: var(--ink); }
 .rank-form small { color: var(--muted); }
+.rank-form .remember-nickname { display: flex; align-items: center; gap: 7px; margin-top: 6px; color: var(--muted); font-weight: 400; cursor: pointer; }
+.remember-nickname input { flex: none; margin: 0; accent-color: var(--blue); }
 .result-actions { margin-top: 15px; }
 .result-actions .link-button { font-size: .84rem; }
 .board-panel {

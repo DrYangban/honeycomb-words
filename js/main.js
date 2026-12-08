@@ -4,6 +4,7 @@ import { loadDictionary } from './dictionary.js';
 import { createGame } from './game.js';
 import { createI18n } from './i18n.js';
 import { bindBoardInput } from './input.js';
+import { createNicknameMemory } from './nickname-memory.js';
 import { nickname } from './ranking.js';
 import { createLocalStore } from './stats.js';
 import { createTimer, formatTime } from './timer.js';
@@ -16,6 +17,7 @@ const status = $('dictionary-status');
 const online = createOnlineDatabase();
 let storage;
 try { storage = window.localStorage; } catch { /* Use in-memory records. */ }
+const nicknameMemory = createNicknameMemory(storage);
 const i18n = createI18n({ preferred: navigator.language, storage });
 const { t, number } = i18n;
 const textValues = new Map();
@@ -339,6 +341,9 @@ function endRound(current) {
   drawSelection([]);
   feedback('roundOver');
   $('rank-form').reset();
+  const remembered = nicknameMemory.preference();
+  $('nickname').value = remembered.name;
+  $('remember-nickname').checked = remembered.enabled;
   $('rank-form').hidden = true;
   $('register').disabled = false;
   $('nickname').removeAttribute('aria-invalid');
@@ -413,6 +418,8 @@ async function renderRank(period) {
   }
 }
 
+$('remember-nickname').addEventListener('change', (event) => nicknameMemory.setEnabled(event.target.checked));
+
 $('rank-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const current = round;
@@ -429,6 +436,7 @@ $('rank-form').addEventListener('submit', async (event) => {
   try {
     const saved = current.mode === 'online' ? await online.register(current.session, name) : await writeLocal(() => local.register(current.session.id, name));
     if (saved.error) throw new Error(saved.error);
+    nicknameMemory.recordSuccess(name);
     if (isCurrentResult(current)) showPositions(saved.positions, true);
   } catch (error) {
     if (!isCurrentResult(current)) return;

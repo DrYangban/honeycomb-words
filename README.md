@@ -1,4 +1,4 @@
-# Honeycomb Words 2.0 Public Beta
+# Honeycomb Words 2.0.1 Public Beta
 
 [게임 시작 · Play Honeycomb Words](https://dryangban.github.io/honeycomb-words/)
 
@@ -11,6 +11,8 @@ Link neighboring tiles to make English words of at least three letters. Release 
 첫 방문 시 한국어 브라우저는 한국어로 표시하고 그 외에는 영어로 표시합니다. 상단 **KO / EN**으로 언제든지 바꿀 수 있으며 선택은 브라우저에 저장됩니다. 게임에 사용하는 단어는 두 화면 언어 모두 영어입니다.
 
 공개 사이트에서는 온라인 랭킹 모드로 시작합니다. 서버가 단어와 점수를 확인하고 조건을 충족하면 닉네임과 점수를 등록할 수 있습니다. 일간·주간 랭킹은 한국 시간 기준입니다. 시작 화면에서 **로컬로 플레이 / Play offline**을 선택하면 브라우저에 저장되는 연습 모드를 이용할 수 있습니다.
+
+기본으로 선택된 **닉네임 기억하기 / Remember my nickname**은 성공적으로 등록한 닉네임을 다음 게임의 등록란에 채웁니다. 체크를 끄면 자동 입력용 닉네임을 지웁니다.
 
 ## 파일과 배포
 
