@@ -21,7 +21,7 @@ export const RULES = Object.freeze({
 });
 
 export const RANKING = Object.freeze({
-  limits: { day: 30, week: 50, all: 100 },
+  limits: { day: 30, week: 30, all: 30 },
   nicknameMax: 12,
   blockedNames: ['씨발', '시발', '병신', '개새끼', 'fuck', 'shit', 'bitch'],
 });

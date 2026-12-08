@@ -5,6 +5,7 @@ import { createGame } from './game.js';
 import { createI18n } from './i18n.js';
 import { bindBoardInput } from './input.js';
 import { createNicknameMemory } from './nickname-memory.js';
+import { createPlayerIdentity } from './player-identity.js';
 import { nickname } from './ranking.js';
 import { createLocalStore } from './stats.js';
 import { createTimer, formatTime } from './timer.js';
@@ -23,7 +24,20 @@ const { t, number } = i18n;
 const textValues = new Map();
 const languageButtons = document.querySelectorAll('[data-language]');
 const local = createLocalStore(storage);
-const writeLocal = (operation) => navigator.locks ? navigator.locks.request('honeycomb-words-v2', operation) : Promise.resolve().then(operation);
+async function writeLocal(operation) {
+  if (!navigator.locks) return operation();
+  let acquired = false;
+  try {
+    return await navigator.locks.request('honeycomb-words-v2', () => {
+      acquired = true;
+      return operation();
+    });
+  } catch (error) {
+    if (acquired) throw error;
+    return operation();
+  }
+}
+const playerIdentity = writeLocal(() => createPlayerIdentity(storage));
 let mode = online.preferOnline ? 'online' : 'local';
 let dictionary;
 let loading = false;
@@ -215,15 +229,16 @@ async function startGame() {
   let duration = RULES.durationMs;
   const clicked = performance.now();
   try {
+    const player = await playerIdentity;
     if (modeAtStart === 'online') {
-      session = await online.start();
+      session = await online.start(player);
       if (!session.id || !session.token || !Number.isInteger(session.seed) || !Number.isFinite(session.remainingMs)) throw new Error('session');
       duration = Math.max(0, Math.min(duration, session.remainingMs - (performance.now() - clicked) / 2));
     } else {
       session = { id: localId(), seed: crypto.getRandomValues(new Uint32Array(1))[0] };
       await writeLocal(() => local.start());
     }
-    const current = { session, mode: modeAtStart, model: createGame(session.seed, dictionary.words), pending: Promise.resolve() };
+    const current = { session, playerId: player.id, mode: modeAtStart, model: createGame(session.seed, dictionary.words), pending: Promise.resolve() };
     round = current;
     drawBoard(current.model.board);
     drawSelection([]);
@@ -350,7 +365,7 @@ function endRound(current) {
   message('name-help', 'nicknameLimit', { limit: RANKING.nicknameMax });
   $('new-best').hidden = true;
   $('retry-finish').hidden = true;
-  const result = { ...current.model.result(), id: current.session.id, completedAt: Date.now() };
+  const result = { ...current.model.result(), id: current.session.id, playerId: current.playerId, completedAt: Date.now() };
   showScore(result);
   showView('results');
   if (current.mode === 'online') {

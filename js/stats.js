@@ -60,7 +60,7 @@ export function createLocalStore(storage) {
       if (!state.history.some(({ id }) => id === result.id)) {
         state.completed++;
         state.best = Math.max(state.best, result.score);
-        state.history = [result, ...state.history].slice(0, 100);
+        state.history.unshift(result);
         write(state);
       }
       return { newBest, positions: rankingPositions(state.rankings, result) };
@@ -78,8 +78,6 @@ export function createLocalStore(storage) {
       if (!Object.values(positions).some(Boolean)) return { error: 'rank' };
       state.rankings.push({ ...result, nickname: name });
       result.registered = true;
-      const keep = new Set(['all', 'week', 'day'].flatMap((period) => leaderboard(state.rankings, period)).map((item) => item.id));
-      state.rankings = state.rankings.filter((item) => keep.has(item.id));
       write(state);
       return { positions };
     },

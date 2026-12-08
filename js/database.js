@@ -34,7 +34,9 @@ export function createOnlineDatabase(settings = CONNECTION, fetcher = fetch) {
     configured,
     available: Boolean(endpoint),
     preferOnline: Boolean(endpoint) && settings.preferOnline !== false,
-    start: () => request('start', {
+    start: (player) => request('start-player', {
+      playerId: player.id,
+      playerCredential: player.credential,
       rules: RULES.version,
       dictionary: RULES.dictionaryVersion,
       dictionaryHash: RULES.dictionaryHash,
