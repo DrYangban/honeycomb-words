@@ -1,0 +1,16 @@
+ENABLE — Enhanced North American Benchmark Lexicon
+Compiled and maintained by Alan Beale and M. Leo Cooper, with contributions
+from the word-game community. The authors released the master word list into
+the public domain and requested source attribution. This copy retains that status.
+
+Source: https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt
+Repository: https://github.com/dolph/dictionary
+Archived upstream declaration: https://sources.debian.org/src/scowl/2019.10.06-1/r/enable/readme
+Retrieved: 2026-12-08
+Source SHA-256: 3f16130220645692ed49c7134e24a18504c2ca55b3c012f7290e3e77c63b1a89
+
+Honeycomb Words edition: enable1-hcw-1
+Transformation: retain ASCII A–Z entries of at least three letters, normalize to
+lowercase, deduplicate, sort, and write one word per LF-terminated line.
+Count: 172,727 entries (172,823 source entries; 96 two-letter entries removed).
+Game file SHA-256: 24431152978669bc1a5161173c711dc9dd32b6d17de5e8d51ba57f8b5f8bf399

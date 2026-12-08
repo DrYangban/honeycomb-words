@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef2f5">
+  <title>Honeycomb Words</title>
+  <link rel="icon" href="./assets/icons/honeycomb.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand"><img src="./assets/icons/honeycomb.svg" alt="" width="36" height="36"><span>Honeycomb Words</span></div>
+      <div class="header-actions">
+        <button type="button" class="button outline compact" data-rank data-i18n="rankings"></button>
+        <div class="language-switch" role="group" data-i18n-label="language">
+          <button type="button" data-language="ko" lang="ko" aria-label="한국어" aria-pressed="false">KO</button>
+          <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="workspace" class="workspace" data-view="home">
+      <section id="home" class="panel panel-home" aria-labelledby="title">
+        <h1 id="title" tabindex="-1">Honeycomb<br><span>Words</span></h1>
+        <p class="intro"><span data-i18n="introFirst"></span><br class="wide-only"> <span data-i18n="introLast"></span></p>
+        <div class="personal">
+          <div><span data-i18n="bestScore"></span><strong id="best">0</strong></div>
+          <div><span id="plays-label"></span><strong id="total-plays">0</strong></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="button primary" id="start" disabled></button>
+          <button type="button" class="button outline" id="how" data-i18n="howToPlay"></button>
+        </div>
+        <div class="connection">
+          <p id="dictionary-status" role="status"></p>
+          <button type="button" class="link-button" id="retry-dictionary" data-i18n="retryDictionary" hidden></button>
+          <button type="button" class="link-button" id="toggle-mode" hidden></button>
+        </div>
+        <noscript><p lang="en">Enable JavaScript to play.</p><p lang="ko">게임을 시작하려면 JavaScript를 켜 주세요.</p></noscript>
+      </section>
+
+      <section id="game" class="panel panel-game" aria-labelledby="game-title" hidden>
+        <h2 id="game-title" tabindex="-1" data-i18n="gameTitle"></h2>
+        <p id="playing-mode" class="muted"></p>
+        <div class="game-totals">
+          <div class="clock"><span data-i18n="timeLeft"></span><strong id="timer" role="timer">02:00</strong></div>
+          <div><span data-i18n="currentScore"></span><strong id="score">0</strong></div>
+        </div>
+        <div class="time-rail" aria-hidden="true"><div id="time-progress"></div></div>
+        <p class="game-guide" data-i18n="gameGuide"></p>
+      </section>
+
+      <section id="results" class="panel panel-results" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1" data-i18n="resultTitle"></h2>
+        <p id="result-mode" class="muted"></p>
+        <div class="result-score"><span data-i18n="finalScore"></span><strong id="final-score">0</strong></div>
+        <p id="new-best" class="result-best" data-i18n="newBest" hidden></p>
+        <dl class="result-details">
+          <div><dt data-i18n="wordsFound"></dt><dd id="final-count">0</dd></div>
+          <div><dt data-i18n="longestWord"></dt><dd id="final-longest">—</dd></div>
+        </dl>
+        <p id="position" class="rank-position" role="status"></p>
+        <button id="retry-finish" type="button" class="link-button" data-i18n="retryFinish" hidden></button>
+        <form id="rank-form" class="rank-form" hidden novalidate>
+          <label for="nickname" data-i18n="nicknameLabel"></label>
+          <div class="actions">
+            <input id="nickname" type="text" data-i18n-placeholder="nicknamePlaceholder" autocomplete="off" aria-describedby="name-help">
+            <button id="register" type="submit" class="button primary compact" data-i18n="register"></button>
+          </div>
+          <small id="name-help"></small>
+        </form>
+        <div class="actions result-actions">
+          <button type="button" class="button primary" id="restart" data-i18n="playAgain"></button>
+          <button type="button" class="button outline" data-rank data-i18n="rankings"></button>
+          <button type="button" class="link-button" id="home-button" data-i18n="home"></button>
+        </div>
+      </section>
+
+      <section class="board-panel" data-i18n-label="boardTitle">
+        <div class="board-header"><span class="board-dot" aria-hidden="true"></span><span data-i18n="boardCount"></span></div>
+        <div class="board-frame">
+          <div id="board" class="board" data-i18n-label="boardTiles"></div>
+          <div id="trace" class="trace" aria-hidden="true"></div>
+        </div>
+        <div class="word-area">
+          <output id="selection" data-i18n-label="selectedWord" aria-live="off" hidden></output>
+          <p id="feedback" role="status"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a href="./data/LICENSE.txt" data-i18n="dictionarySource"></a><span id="footer-mode"></span></footer>
+  </div>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-header"><h2 id="help-title" data-i18n="howToPlay"></h2><form method="dialog"><button class="button outline compact" data-i18n="close" autofocus></button></form></div>
+    <ol class="help-list">
+      <li data-i18n="helpLink"></li>
+      <li data-i18n="helpUndo"></li>
+      <li data-i18n="helpRefill"></li>
+    </ol>
+    <div class="help-points" role="group" data-i18n-label="pointsByLength">
+      <span><span data-i18n="threeLetters"></span> <b>10</b></span>
+      <span><span data-i18n="fourLetters"></span> <b>25</b></span>
+      <span><span data-i18n="fiveLetters"></span> <b>50</b></span>
+      <span><span data-i18n="extraLetter"></span> <b>+30</b></span>
+    </div>
+  </dialog>
+
+  <dialog id="rank-dialog" aria-labelledby="rank-title">
+    <div class="dialog-header"><h2 id="rank-title" data-i18n="rankTitle"></h2><form method="dialog"><button class="button outline compact" data-i18n="close" autofocus></button></form></div>
+    <p id="rank-mode" class="muted"></p>
+    <div class="periods" role="group" data-i18n-label="rankPeriod">
+      <button type="button" data-period="day" data-i18n="day" aria-pressed="true"></button>
+      <button type="button" data-period="week" data-i18n="week" aria-pressed="false"></button>
+      <button type="button" data-period="all" data-i18n="all" aria-pressed="false"></button>
+    </div>
+    <p id="rank-status" role="status" class="muted"></p>
+    <div class="table-scroll">
+      <table id="rank-table" hidden>
+        <thead><tr><th scope="col" data-i18n="rank"></th><th scope="col" data-i18n="nickname"></th><th scope="col" data-i18n="score"></th><th scope="col" data-i18n="words"></th></tr></thead>
+        <tbody id="rank-body"></tbody>
+      </table>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,39 @@
+name: Publish Honeycomb Words
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: honeycomb-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Collect public files
+        run: |
+          mkdir -p site-dist/css site-dist/js site-dist/data site-dist/assets/icons
+          cp index.html site-dist/
+          cp css/*.css site-dist/css/
+          cp js/*.js site-dist/js/
+          cp data/words.txt data/LICENSE.txt site-dist/data/
+          cp assets/icons/honeycomb.svg site-dist/assets/icons/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site-dist
+      - id: publish
+        uses: actions/deploy-pages@v4
