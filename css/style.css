@@ -30,7 +30,7 @@ h1, h2, p, dl, dd { margin: 0; }
 h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.045em; line-height: 1.2; }
 .page { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
-.topbar, .footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar, .footer-details { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .topbar { min-height: 84px; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
 .brand img { flex: none; }
@@ -39,8 +39,9 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.045em; line-height
 .language-switch button { min-width: 32px; min-height: 32px; padding: 3px 5px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: .75rem; font-weight: 750; }
 .language-switch button:hover { background: #f0f7fd; }
 .language-switch button[aria-pressed="true"] { background: var(--blue); color: #fff; }
-.footer { padding: 19px 2px 24px; color: var(--muted); font-size: .81rem; }
+.footer { display: grid; gap: 8px; padding: 19px 2px 24px; color: var(--muted); font-size: .81rem; }
 .footer a { color: inherit; text-underline-offset: 3px; }
+.footer .footer-blog { justify-self: center; padding: 4px 6px; color: #5f6368; font-size: .75rem; }
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);

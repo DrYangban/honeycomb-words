@@ -100,6 +100,7 @@ const messages = {
     fiveLetters: '5자',
     extraLetter: '이후 1자당',
     dictionarySource: '영어 사전 출처',
+    developerBlog: '개발자 블로그',
   },
   en: {
     language: 'Choose language',
@@ -199,6 +200,7 @@ const messages = {
     fiveLetters: '5 letters',
     extraLetter: 'Each extra letter',
     dictionarySource: 'Word list credits',
+    developerBlog: 'Developer Blog',
   },
 };
 
